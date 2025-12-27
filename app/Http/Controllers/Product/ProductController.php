@@ -36,7 +36,7 @@ class ProductController extends Controller
 
     public function update(Product $product, ProductRequest $request)
     {
-
+        Gate::authorize('update',$product);
         $product = $this->product_service->update(
             $product,
             $request->validated()
@@ -47,6 +47,7 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
+        Gate::authorize('delete',$product);
         $this->product_service->destroy($product);
 
         return response()->json([
