@@ -15,17 +15,17 @@ class AuthController extends Controller
      public function register(AuthRequest $request)
     {
 
-         $user = User::create($request->validated());
+        $user = User::create($request->validated());
 
-    $user->tokens()->delete(); // safety
+        $user->tokens()->delete(); // safety
 
-    $token = $user->createToken('auth_token')->plainTextToken;
+        $token = $user->createToken('auth_token')->plainTextToken;
 
-    return response()->json([
-        'message' => 'User registered successfully',
-        'token' => $token,
-    ], 201);
-    }
+        return response()->json([
+            'message' => 'User registered successfully',
+            'token' => $token,
+        ], 201);
+        }
     public function login(Request $request)
     {
          $credentials = $request->validate([
